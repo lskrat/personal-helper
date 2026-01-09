@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: personal-helper-backend
+    restart: always
+    volumes:
+      # 挂载数据目录，更稳健
+      - ./backend_data:/app/data
+    environment:
+      - TZ=Asia/Shanghai
+      - DATABASE_URL=sqlite:///./data/sql_app.db
+
+  frontend:
+    build: ./frontend
+    container_name: personal-helper-frontend
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    environment:
+      - TZ=Asia/Shanghai
+
