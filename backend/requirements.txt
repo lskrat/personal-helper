@@ -1,6 +1,7 @@
 openai
 fastapi
-uvicorn
+uvicorn[standard]
+gunicorn
 sqlalchemy
 pydantic
 python-multipart
